@@ -1,0 +1,20 @@
+
+
+# Ambiente virtual
+.venv/
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Dados originais e processados
+data/raw/*
+data/processed/*
+
+# Arquivos temporários
+*.log
+.DS_Store
+Thumbs.db
