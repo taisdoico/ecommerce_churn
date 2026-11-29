@@ -79,6 +79,19 @@ def mostrar_categorias(df):
         print(df[coluna].value_counts())
 
 
+def separar_variaveis(df):
+    """Separa as variáveis preditoras do alvo."""
+
+    X = df.drop(columns=["CustomerID", "Churn"])
+    y = df["Churn"]
+
+    print("\n--- DIMENSÕES DAS VARIÁVEIS ---")
+    print("X:", X.shape)
+    print("y:", y.shape)
+
+    return X, y
+
+
 def main():
 
     caminho_arquivo = "data/raw/E Commerce Dataset.xlsx - E Comm.csv"
@@ -92,6 +105,16 @@ def main():
     df = padronizar_categorias(df)
 
     mostrar_categorias(df)
+
+    print("\n--- COLUNAS NUMÉRICAS ---")
+    print(df.select_dtypes(include="number").columns.tolist())
+
+    print("\n--- COLUNAS CATEGÓRICAS ---")
+    print(df.select_dtypes(include=["object", "str"]).columns.tolist())
+
+    X, y = separar_variaveis(df)
+
+    return X, y
 
 
 if __name__ == "__main__":
