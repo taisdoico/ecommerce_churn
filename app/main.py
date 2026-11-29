@@ -7,6 +7,7 @@ import pandas as pd
 from fastapi import FastAPI, HTTPException
 
 from app.schemas import ClienteEntrada, PrevisaoSaida
+from src.preparacao_dados import criar_variaveis
 
 
 # Inicialização da API
@@ -52,7 +53,7 @@ def verificar_status():
     }
 
 
-@app.post("/prever", response_model=PrevisaoSaida)
+@app.post("/predict", response_model=PrevisaoSaida)
 def prever_churn(cliente: ClienteEntrada):
     """Recebe os dados de um cliente e retorna a previsão de churn."""
 
@@ -81,17 +82,13 @@ def prever_churn(cliente: ClienteEntrada):
         dados["PreferredPaymentMode"]
     )
 
-    # Criação da variável utilizada no treinamento
-    if dados["OrderCount"] is None:
-        dados["cashback_por_pedido"] = None
-    else:
-        dados["cashback_por_pedido"] = (
-            dados["CashbackAmount"] / dados["OrderCount"]
-        )
+        # Criação da variável utilizada no treinamento
+    dados_cliente = criar_variaveis(
+        pd.DataFrame([dados]),
+        exibir_resumo=False
+    )
 
-    # Organiza os dados em DataFrame
-    dados_cliente = pd.DataFrame([dados])
-
+    
     # Realiza a previsão
     previsao = int(modelo.predict(dados_cliente)[0])
 

@@ -142,6 +142,11 @@ print("Gráfico 5 salvo com sucesso!")
 plt.show()
 
 
+# Os possíveis outliers foram identificados pelo método IQR.
+# Após a análise, optou-se por mantê-los, pois valores extremos
+# podem representar comportamentos reais dos clientes e não
+# necessariamente erros de registro.
+# A exclusão automática poderia eliminar informações relevantes.
 
 # Análise de outliers com método IQR
 
