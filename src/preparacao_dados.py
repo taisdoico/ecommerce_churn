@@ -65,6 +65,21 @@ def padronizar_categorias(df):
     return df
 
 
+def criar_variaveis(df):
+    """Cria novas variáveis para análise."""
+
+    df = df.copy()
+
+    df["cashback_por_pedido"] = (
+        df["CashbackAmount"] / df["OrderCount"]
+    )
+
+    print("\n--- NOVA VARIÁVEL CRIADA ---")
+    print(df["cashback_por_pedido"].describe().round(2))
+
+    return df
+
+
 def mostrar_categorias(df):
     """Apresenta as categorias após a padronização."""
 
@@ -104,6 +119,8 @@ def main():
 
     df = padronizar_categorias(df)
 
+    df = criar_variaveis(df)
+
     mostrar_categorias(df)
 
     print("\n--- COLUNAS NUMÉRICAS ---")
@@ -119,3 +136,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+
