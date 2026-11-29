@@ -140,3 +140,67 @@ plt.tight_layout()
 plt.savefig("docs/imagens/grafico_05_satisfacao_churn.png")
 print("Gráfico 5 salvo com sucesso!")
 plt.show()
+
+
+
+# Análise de outliers com método IQR
+
+colunas_outliers = [
+    "Tenure",
+    "WarehouseToHome",
+    "HourSpendOnApp",
+    "OrderAmountHikeFromlastYear",
+    "CouponUsed",
+    "OrderCount",
+    "DaySinceLastOrder",
+    "CashbackAmount"
+]
+
+print("\nANÁLISE DE OUTLIERS PELO MÉTODO IQR:")
+
+for coluna in colunas_outliers:
+    Q1 = df[coluna].quantile(0.25)
+    Q3 = df[coluna].quantile(0.75)
+    IQR = Q3 - Q1
+
+    limite_inferior = Q1 - 1.5 * IQR
+    limite_superior = Q3 + 1.5 * IQR
+
+    outliers = df[
+        (df[coluna] < limite_inferior) |
+        (df[coluna] > limite_superior)
+    ]
+
+    print(f"\n{coluna}")
+    print(f"Quantidade de possíveis outliers: {len(outliers)}")
+    print(f"Limite inferior: {limite_inferior:.2f}")
+    print(f"Limite superior: {limite_superior:.2f}")
+
+
+
+# Gráfico de dispersão: quantidade de pedidos x cashback
+
+plt.figure(figsize=(10, 6))
+
+sns.scatterplot(
+    data=df,
+    x="OrderCount",
+    y="CashbackAmount",
+    hue="Churn",
+    palette={0: "steelblue", 1: "salmon"},
+    alpha=0.65
+)
+
+plt.title("Relação entre Quantidade de Pedidos e Cashback por Churn")
+plt.xlabel("Quantidade de pedidos")
+plt.ylabel("Valor de cashback")
+plt.legend(title="Churn", labels=["Não cancelou", "Cancelou"])
+plt.tight_layout()
+
+plt.savefig(
+    "docs/imagens/grafico_06_dispersao_pedidos_cashback.png"
+)
+
+print("Gráfico de dispersão salvo com sucesso!")
+plt.show()
+
