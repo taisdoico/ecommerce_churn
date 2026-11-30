@@ -124,14 +124,22 @@ Os valores identificados não foram removidos automaticamente. A decisão foi ma
 
 ### Gráficos da análise exploratória
 
-Os gráficos estão disponíveis em `docs/imagens/`:
+Os gráficos a seguir apresentam os principais resultados da análise exploratória dos dados.
 
-- Distribuição de churn.
-- Distribuição de Tenure.
-- Matriz de correlação.
-- Reclamações por churn.
-- Satisfação por churn.
-- Dispersão entre quantidade de pedidos e cashback.
+<p align="center">
+  <img src="docs/imagens/grafico_01_distribuicao_churn.png" width="48%" alt="Distribuição de Churn"/>
+  <img src="docs/imagens/grafico_02_distribuicao_tenure.png" width="48%" alt="Distribuição de Tenure"/>
+</p>
+
+<p align="center">
+  <img src="docs/imagens/grafico_03_matriz_correlacao.png" width="48%" alt="Matriz de correlação"/>
+  <img src="docs/imagens/grafico_04_reclamacoes_churn.png" width="48%" alt="Reclamações por Churn"/>
+</p>
+
+<p align="center">
+  <img src="docs/imagens/grafico_05_satisfacao_churn.png" width="48%" alt="Satisfação por Churn"/>
+  <img src="docs/imagens/grafico_06_dispersao_pedidos_cashback.png" width="48%" alt="Dispersão entre pedidos e cashback"/>
+</p>
 
 ## 7. Preparação dos dados e engenharia de atributos
 
@@ -232,7 +240,7 @@ O KNN K=3 apresentou a maior diferença entre treino e teste, indicando maior te
 
 A Árvore de Decisão com profundidade 3 apresentou a menor diferença, mas seu desempenho em algumas métricas foi inferior.
 
-A Árvore de Decisão com profundidade 10 apresentou a maior acurácia de teste, com diferença de 4,29 pontos percentuais entre treino e teste.
+A Árvore de Decisão com profundidade 10 apresentou maior acurácia e precisão. Entretanto, o KNN K=3 apresentou recall elevado (93,16%) e o melhor F1-score entre os modelos avaliados.
 
 A análise demonstra a importância de considerar tanto o desempenho quanto a capacidade de generalização dos modelos.
 
@@ -261,7 +269,7 @@ A Árvore de Decisão com profundidade 10 apresentou:
 - Falsos positivos: clientes classificados como risco de churn que não cancelariam. Podem gerar contatos e ofertas de retenção desnecessários.
 - Falsos negativos: clientes que realmente cancelaram, mas não foram identificados pelo modelo. Representam oportunidades de retenção perdidas.
 
-A Árvore de Decisão com profundidade 10 apresentou maior acurácia e precisão. Entretanto, o KNN K=3 apresentou maior recall e o melhor F1-score entre os modelos avaliados.
+A Árvore de Decisão com profundidade 10 apresentou maior acurácia e precisão. Entretanto, o KNN K=3 apresentou recall elevado (93,16%) e o melhor F1-score entre os modelos avaliados.
 
 O **KNN K=3 foi selecionado como modelo principal da API**, priorizando a identificação de clientes com possibilidade de cancelamento e reduzindo a quantidade de falsos negativos.
 
@@ -387,34 +395,10 @@ O desenvolvimento do projeto permitiu percorrer as principais etapas de um fluxo
 
 A comparação entre KNN e Árvore de Decisão demonstrou que a escolha do modelo depende não apenas da acurácia, mas também da capacidade de identificar clientes com risco de cancelamento.
 
-Embora a Árvore de Decisão com profundidade 10 tenha apresentado maior acurácia, o KNN K=3 foi selecionado por apresentar o melhor F1-score e elevado recall, priorizando a identificação de possíveis cancelamentos.
+Embora a Árvore de Decisão com profundidade 10 tenha apresentado maior acurácia, o KNN K=3 foi selecionado por apresentar o melhor F1-score (75,00%) e elevado recall (93,16%), priorizando a identificação de clientes com potencial de cancelamento.
 
-A API desenvolvida permite receber informações de clientes e retornar uma classificação de risco de churn.
+A API desenvolvida permite receber informações de clientes e retornar uma classificação de risco de churn, possibilitando que essas informações sejam utilizadas como apoio à tomada de decisão.
 
-O projeto demonstra como técnicas de análise de dados e Machine Learning podem apoiar estratégias de retenção e decisões de negócio.
+Com base nos resultados, a empresa pode direcionar ações de retenção, priorizando o contato com clientes identificados com maior risco de cancelamento, investigando reclamações e desenvolvendo ações de relacionamento, como ofertas e benefícios personalizados.
 
-## 14. Documentação e apresentaçãoTest-Path ".\docs\imagens\pipeline_churn_ecommerce.png"
-
-- 
-- Diagrama do fluxo do projeto: `docs/imagens/pipeline_churn_ecommerce.png`
-- Código-fonte: `src/`
-- API: `app/`
-
-### Gráficos da análise exploratória
-
-Os gráficos a seguir apresentam os principais resultados da análise exploratória dos dados.
-
-<p align="center">
-  <img src="docs/imagens/grafico_01_distribuicao_churn.png" width="48%" alt="Distribuição de Churn"/>
-  <img src="docs/imagens/grafico_02_distribuicao_tenure.png" width="48%" alt="Distribuição de Tenure"/>
-</p>
-
-<p align="center">
-  <img src="docs/imagens/grafico_03_matriz_correlacao.png" width="48%" alt="Matriz de correlação"/>
-  <img src="docs/imagens/grafico_04_reclamacoes_churn.png" width="48%" alt="Reclamações por Churn"/>
-</p>
-
-<p align="center">
-  <img src="docs/imagens/grafico_05_satisfacao_churn.png" width="48%" alt="Satisfação por Churn"/>
-  <img src="docs/imagens/grafico_06_dispersao_pedidos_cashback.png" width="48%" alt="Dispersão entre pedidos e cashback"/>
-</p>
+Dessa forma, o projeto demonstra como técnicas de análise de dados e Machine Learning podem transformar dados em informações úteis para apoiar decisões de negócio e contribuir para estratégias de retenção de clientes. A efetividade dessas ações deverá ser avaliada por meio do acompanhamento dos resultados após sua implementação.
