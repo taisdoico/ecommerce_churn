@@ -393,9 +393,28 @@ A API desenvolvida permite receber informações de clientes e retornar uma clas
 
 O projeto demonstra como técnicas de análise de dados e Machine Learning podem apoiar estratégias de retenção e decisões de negócio.
 
-## 14. Documentação e apresentação
+## 14. Documentação e apresentaçãoTest-Path ".\docs\imagens\pipeline_churn_ecommerce.png"
 
-- Gráficos da análise exploratória: `docs/imagens/`
+- 
 - Diagrama do fluxo do projeto: `docs/imagens/pipeline_churn_ecommerce.png`
 - Código-fonte: `src/`
 - API: `app/`
+
+### Gráficos da análise exploratória
+
+Os gráficos a seguir apresentam os principais resultados da análise exploratória dos dados.
+
+<p align="center">
+  <img src="docs/imagens/grafico_01_distribuicao_churn.png" width="48%" alt="Distribuição de Churn"/>
+  <img src="docs/imagens/grafico_02_distribuicao_tenure.png" width="48%" alt="Distribuição de Tenure"/>
+</p>
+
+<p align="center">
+  <img src="docs/imagens/grafico_03_matriz_correlacao.png" width="48%" alt="Matriz de correlação"/>
+  <img src="docs/imagens/grafico_04_reclamacoes_churn.png" width="48%" alt="Reclamações por Churn"/>
+</p>
+
+<p align="center">
+  <img src="docs/imagens/grafico_05_satisfacao_churn.png" width="48%" alt="Satisfação por Churn"/>
+  <img src="docs/imagens/grafico_06_dispersao_pedidos_cashback.png" width="48%" alt="Dispersão entre pedidos e cashback"/>
+</p>
